@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Collecki privacy</title>
+<meta name="description" content="What the Collecki app and website collect, why, and how to delete it.">
+<meta name="theme-color" content="#FDFCFA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1C1C1E" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&display=swap" rel="stylesheet">
+<style>
+  /* Same palette, type and layout as help.html. */
+  :root { --paper:#FDFCFA; --ink:#3A3A3C; --soft:#6C6C71; --coral:#F56A78; --line:#3A3A3C24; }
+  @media (prefers-color-scheme: dark) {
+    :root { --paper:#1C1C1E; --ink:#FDFCFA; --soft:#A1A1A6; --line:#FDFCFA2E; }
+  }
+  * { box-sizing:border-box; margin:0; }
+  body { background:var(--paper); color:var(--ink); font:400 1.125rem/1.55 "Bricolage Grotesque", system-ui, sans-serif; -webkit-font-smoothing:antialiased; }
+  .wrap { max-width:680px; margin:0 auto; padding:0 24px; }
+  a { color:var(--ink); font-weight:600; text-decoration:underline var(--coral) 2px; text-underline-offset:4px; }
+  a:focus-visible { outline:3px solid var(--coral); outline-offset:2px; border-radius:4px; }
+
+  .name { padding:28px 0; font-size:1.25rem; letter-spacing:-.01em; }
+  .name a { font-weight:700; text-decoration:none; }
+
+  h1 { padding-top:clamp(32px,7vw,72px); font-size:clamp(2.5rem,6.2vw,4rem); line-height:.95; letter-spacing:-.035em; font-weight:700; }
+  .contact { margin-top:24px; font-size:1.3rem; line-height:1.45; color:var(--soft); }
+
+  .answers { padding:clamp(40px,7vw,72px) 0; }
+  .answers h2 { margin-top:36px; padding-top:28px; border-top:1px solid var(--line); font-size:1.5rem; line-height:1.15; letter-spacing:-.02em; font-weight:700; }
+  .answers p { margin-top:10px; color:var(--soft); }
+
+  footer { padding:24px 0 40px; border-top:1px solid var(--line); font-size:.875rem; color:var(--soft); }
+  footer a { display:block; width:fit-content; margin-bottom:8px; color:inherit; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="name"><a href="/">Collecki</a></header>
+
+  <main>
+    <h1>Privacy</h1>
+    <p class="contact">What the Collecki app and this website collect, why, and how to delete it. Collecki is made by Jared Grimes. Questions go to <a href="mailto:help@collecki.com">help@collecki.com</a>.</p>
+
+    <section class="answers">
+      <h2>The short version</h2>
+      <p>Collecki keeps your account and your collection so it can back them up. It has no ads, does not track you across other apps or websites, and does not sell or share your data for marketing.</p>
+
+      <h2>Your account</h2>
+      <p>You sign in with Apple. Collecki receives an account id and your email address, or the private relay address Apple makes if you choose to hide your email. They are used to sign you in and to keep your collection yours, and for nothing else.</p>
+
+      <h2>Your collection</h2>
+      <p>The cards you save and your binders, with their names and the photos you take of them, are stored on your phone and backed up to your account, so they survive a new phone or a reinstall. Only you can read them.</p>
+
+      <h2>The camera</h2>
+      <p>Cards are recognised on the phone itself. What the camera sees while you scan is not uploaded or kept. The only photos that leave your phone are the binder photos you take on purpose.</p>
+
+      <h2>The scan log</h2>
+      <p>Each scan sends a short record: which card Collecki recognised, how sure it was, and whether you corrected or deleted it. This is how misreads get counted and fixed. The record carries a random id made for your install, not your account, name or email.</p>
+
+      <h2>Crash reports</h2>
+      <p>If the app crashes, a report of where in the code it happened is sent at the next launch, under the same random id.</p>
+
+      <h2>Purchases</h2>
+      <p>Buying Collecki Lv. X goes through Apple. Collecki never sees your card or billing details; it only asks Apple whether your Apple Account owns the purchase.</p>
+
+      <h2>Card pictures and prices</h2>
+      <p>Pictures of cards are loaded from the Pokémon TCG API’s image server, and prices from Collecki’s own. As with any request on the internet, those servers see your IP address.</p>
+
+      <h2>This website</h2>
+      <p>If you join the beta list, your email address is kept so you can be invited. The site sets no cookies and runs no analytics. Its font is loaded from Google Fonts.</p>
+
+      <h2>Who stores it</h2>
+      <p>Accounts, collections and the beta list are stored with Supabase. The scan log and crash reports are stored with PostHog, in the United States. Sign-in and purchases are handled by Apple. This website is hosted by Vercel. Each of them handles the data only to provide that service to Collecki.</p>
+
+      <h2>Deleting your data</h2>
+      <p>In the app, open the Account tab and tap “Delete account”. Your account, cards, binders and binder photos are deleted straight away, and Collecki is removed from your Apple Account’s Sign in with Apple list. Scan log records and crash reports are not tied to you, so they cannot be picked out and deleted. To leave the beta list, or to ask anything else about your data, email <a href="mailto:help@collecki.com">help@collecki.com</a>.</p>
+
+      <h2>How long it is kept</h2>
+      <p>Your account and collection are kept until you delete them. A beta list address is kept until you ask for it to be removed.</p>
+
+      <h2>Children</h2>
+      <p>Collecki is not directed at children under 13, and does not knowingly collect their data. If you believe a child has made an account, email us and it will be deleted.</p>
+
+      <h2>Changes</h2>
+      <p>If this page changes, the date below changes with it. Last updated 24 November 2026.</p>
+    </section>
+  </main>
+
+  <footer><a href="/help">Help</a><a href="/privacy">Privacy</a>© 2026 Collecki. Not affiliated with, endorsed or sponsored by Nintendo, Game Freak or The Pokémon Company.</footer>
+</div>
+</body>
+</html>
