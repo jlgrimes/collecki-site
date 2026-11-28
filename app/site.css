@@ -14,21 +14,21 @@ a { color:inherit; }
 .binder h1 { font-size:clamp(2rem,5vw,3.25rem); line-height:1; letter-spacing:-.03em; font-weight:700; text-wrap:balance; overflow-wrap:anywhere; }
 .binder p { margin-top:8px; color:var(--soft); }
 
-/* a table to read down: picture and name, printing, price. A heading sorts by its column. */
+/* a table to read down: picture and name, printing, condition if any card has one, price. A heading sorts by its column. */
 .cards { width:100%; max-width:820px; margin:0 auto; border-collapse:collapse; font-size:1rem; }
 .cards th { padding:0; border-bottom:1px solid var(--line); text-align:left; font-size:.8125rem; font-weight:600; color:var(--soft); }
 .cards th button { width:100%; padding:10px 12px; border:0; background:none; color:inherit; font:inherit; text-align:inherit; cursor:pointer; }
 .cards th button:hover, .cards th[aria-sort] { color:var(--ink); }
 .cards td { padding:8px 12px; border-bottom:1px solid var(--line); vertical-align:middle; }
 .cards .usd { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
-.cards td.printing { color:var(--soft); }
+.cards td.printing, .cards td.condition { color:var(--soft); }
 .cards td.name div { display:flex; align-items:center; gap:14px; font-weight:600; line-height:1.25; }
 .cards td.name img { flex:none; width:44px; aspect-ratio:63/88; border-radius:4.5% / 3.2%; background:var(--blush); }
 .cards td.name small { display:none; margin-top:2px; font-size:.8125rem; font-weight:400; color:var(--soft); }
 .cards tbody tr:hover { background:var(--blush); }
-/* too narrow for three columns: the printing moves under the name */
+/* too narrow for the middle columns: the printing and the condition move under the name */
 @media (max-width: 640px) {
-  .cards .printing { display:none; }
+  .cards .printing, .cards .condition { display:none; }
   .cards td.name small { display:block; }
   .cards th button, .cards td { padding-left:0; padding-right:0; }
   .cards .usd, .cards th.usd button { padding-left:12px; }

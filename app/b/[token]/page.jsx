@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation'
 import { cache } from 'react'
 import Cards from './cards'
 
-// A binder its owner shared from the app: its picture, its name and its cards with their prices, for anyone with the link.
+// A binder its owner shared from the app: its picture, its name and its cards with their prices and conditions, for anyone with the link.
 // The token in the address is the only key. shared_binder (scandile/supabase/shares.sql) answers null
 // for one that matches nothing, which is also what an owner switching the link off leaves behind.
 
