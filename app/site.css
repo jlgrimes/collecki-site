@@ -7,16 +7,33 @@
 body { background:var(--paper); color:var(--ink); font-size:1.125rem; line-height:1.55; -webkit-font-smoothing:antialiased; }
 a { color:inherit; }
 .wrap { max-width:1040px; margin:0 auto; padding:0 24px; }
-.name { display:inline-block; padding:28px 0; font-weight:700; font-size:1.25rem; letter-spacing:-.01em; text-decoration:none; }
+.wordmark { display:inline-block; padding:28px 0; font-weight:700; font-size:1.25rem; letter-spacing:-.01em; text-decoration:none; }
 
 .binder { padding:8px 0 32px; text-align:center; }
 .binder img { display:block; height:200px; max-width:100%; margin:0 auto 16px; object-fit:contain; }
 .binder h1 { font-size:clamp(2rem,5vw,3.25rem); line-height:1; letter-spacing:-.03em; font-weight:700; text-wrap:balance; overflow-wrap:anywhere; }
 .binder p { margin-top:8px; color:var(--soft); }
 
-/* three across on a phone, as the app shows a binder */
-.cards { display:grid; grid-template-columns:repeat(auto-fill, minmax(clamp(96px,16vw,180px), 1fr)); gap:8px; padding:0 0 56px; list-style:none; }
-.cards img { display:block; width:100%; aspect-ratio:63/88; border-radius:4.5% / 3.2%; background:var(--blush); }
+/* a table to read down: picture and name, printing, price. A heading sorts by its column. */
+.cards { width:100%; max-width:820px; margin:0 auto; border-collapse:collapse; font-size:1rem; }
+.cards th { padding:0; border-bottom:1px solid var(--line); text-align:left; font-size:.8125rem; font-weight:600; color:var(--soft); }
+.cards th button { width:100%; padding:10px 12px; border:0; background:none; color:inherit; font:inherit; text-align:inherit; cursor:pointer; }
+.cards th button:hover, .cards th[aria-sort] { color:var(--ink); }
+.cards td { padding:8px 12px; border-bottom:1px solid var(--line); vertical-align:middle; }
+.cards .usd { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.cards td.printing { color:var(--soft); }
+.cards td.name div { display:flex; align-items:center; gap:14px; font-weight:600; line-height:1.25; }
+.cards td.name img { flex:none; width:44px; aspect-ratio:63/88; border-radius:4.5% / 3.2%; background:var(--blush); }
+.cards td.name small { display:none; margin-top:2px; font-size:.8125rem; font-weight:400; color:var(--soft); }
+.cards tbody tr:hover { background:var(--blush); }
+/* too narrow for three columns: the printing moves under the name */
+@media (max-width: 640px) {
+  .cards .printing { display:none; }
+  .cards td.name small { display:block; }
+  .cards th button, .cards td { padding-left:0; padding-right:0; }
+  .cards .usd, .cards th.usd button { padding-left:12px; }
+}
+.note { max-width:820px; margin:16px auto 56px; font-size:.8125rem; color:var(--soft); }
 
 .gone { padding:clamp(48px,12vw,140px) 0; }
 .gone h1 { font-size:clamp(2rem,5vw,3.25rem); line-height:1; letter-spacing:-.03em; font-weight:700; }

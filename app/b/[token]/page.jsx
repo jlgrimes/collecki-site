@@ -1,7 +1,8 @@
 import { notFound } from 'next/navigation'
 import { cache } from 'react'
+import Cards from './cards'
 
-// A binder its owner shared from the app: its picture, its name and its cards, for anyone with the link.
+// A binder its owner shared from the app: its picture, its name and its cards with their prices, for anyone with the link.
 // The token in the address is the only key. shared_binder (scandile/supabase/shares.sql) answers null
 // for one that matches nothing, which is also what an owner switching the link off leaves behind.
 
@@ -23,6 +24,14 @@ const shared = cache(async (token) => {
 
 const count = (cards) => `${cards.length} ${cards.length === 1 ? 'card' : 'cards'}`
 
+// "$1,234.56 · 2 not priced", as the app sums a binder up
+function worth(cards) {
+  const priced = cards.filter((card) => card.usd != null)
+  if (!priced.length) return 'No prices yet'
+  const sum = priced.reduce((sum, card) => sum + card.usd, 0).toLocaleString('en-US', { style: 'currency', currency: 'USD' })
+  return sum + (priced.length < cards.length ? ` · ${cards.length - priced.length} not priced` : '')
+}
+
 export async function generateMetadata({ params }) {
   const binder = await shared((await params).token)
   const robots = { index: false }  // the link is the only way in
@@ -31,7 +40,7 @@ export async function generateMetadata({ params }) {
   return {
     ...about,
     robots,
-    openGraph: { ...about, images: [binder.cards[0]?.image ?? 'https://collecki-site.vercel.app/og.png'] },
+    openGraph: { ...about, images: [binder.cards[0]?.image ?? 'https://collecki.com/og.png'] },
   }
 }
 
@@ -42,20 +51,15 @@ export default async function Page({ params }) {
   const photo = binder.photo && `data:image/${binder.photo.startsWith('iVBOR') ? 'png' : 'jpeg'};base64,${binder.photo}`
   return (
     <div className="wrap">
-      <a className="name" href="/">Collecki</a>
+      <a className="wordmark" href="/">Collecki</a>
       <main>
         <header className="binder">
           {photo && <img src={photo} alt="" />}
           <h1>{binder.name}</h1>
-          <p>{count(binder.cards)}</p>
+          <p>{count(binder.cards)}{binder.cards.length > 0 && ` · ${worth(binder.cards)}`}</p>
         </header>
-        <ul className="cards">
-          {binder.cards.map((card, i) => (
-            <li key={i}>
-              <img src={card.image} alt={`${card.name}, ${card.printing}`} title={`${card.name}, ${card.printing}`} loading="lazy" decoding="async" />
-            </li>
-          ))}
-        </ul>
+        {binder.cards.length > 0 && <Cards cards={binder.cards} />}
+        {binder.cards.length > 0 && <p className="note">Market prices from TCGplayer, refreshed daily. A card’s finish is not known, so each shows its plainest printing’s price.</p>}
       </main>
       <footer>
         Scanned with <a href="/">Collecki</a>, the iPhone app that knows your cards on sight. Not affiliated with, endorsed or sponsored by Nintendo, Game Freak or The Pokémon Company.
