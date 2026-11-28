@@ -1,0 +1,26 @@
+/* The palette and type of public/index.html, for the pages Next draws. */
+:root { --paper:#FDFCFA; --ink:#3A3A3C; --soft:#6C6C71; --coral:#F56A78; --blush:#FCE9EB; --line:#3A3A3C24; color-scheme:light dark; }
+@media (prefers-color-scheme: dark) {
+  :root { --paper:#1C1C1E; --ink:#FDFCFA; --soft:#A1A1A6; --blush:#2F2426; --line:#FDFCFA2E; }
+}
+* { box-sizing:border-box; margin:0; }
+body { background:var(--paper); color:var(--ink); font-size:1.125rem; line-height:1.55; -webkit-font-smoothing:antialiased; }
+a { color:inherit; }
+.wrap { max-width:1040px; margin:0 auto; padding:0 24px; }
+.name { display:inline-block; padding:28px 0; font-weight:700; font-size:1.25rem; letter-spacing:-.01em; text-decoration:none; }
+
+.binder { padding:8px 0 32px; text-align:center; }
+.binder img { display:block; height:200px; max-width:100%; margin:0 auto 16px; object-fit:contain; }
+.binder h1 { font-size:clamp(2rem,5vw,3.25rem); line-height:1; letter-spacing:-.03em; font-weight:700; text-wrap:balance; overflow-wrap:anywhere; }
+.binder p { margin-top:8px; color:var(--soft); }
+
+/* three across on a phone, as the app shows a binder */
+.cards { display:grid; grid-template-columns:repeat(auto-fill, minmax(clamp(96px,16vw,180px), 1fr)); gap:8px; padding:0 0 56px; list-style:none; }
+.cards img { display:block; width:100%; aspect-ratio:63/88; border-radius:4.5% / 3.2%; background:var(--blush); }
+
+.gone { padding:clamp(48px,12vw,140px) 0; }
+.gone h1 { font-size:clamp(2rem,5vw,3.25rem); line-height:1; letter-spacing:-.03em; font-weight:700; }
+.gone p { margin-top:12px; color:var(--soft); }
+
+footer { padding:24px 0 40px; border-top:1px solid var(--line); font-size:.875rem; color:var(--soft); }
+footer a { color:var(--ink); font-weight:600; text-decoration:underline var(--coral) 2px; text-underline-offset:4px; }
